@@ -301,7 +301,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: url('images/Hostel Hall.jpeg') center/cover no-repeat;
+    background: url('images/hall.webp') center/cover no-repeat;
     background-attachment: fixed;
     padding: 120px 0 60px;
     overflow: hidden;
