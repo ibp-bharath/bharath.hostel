@@ -1,256 +1,207 @@
-# Bharath Boys Hostel - Website
+# Bharath Boys Hostel — Website
 
-A modern, responsive single-page website for Bharath Boys Hostel with Google Translate integration and contact form submissions to Google Sheets.
+> A modern, responsive single-page website for Bharath Boys Hostel — a student accommodation in Ibrahimpatnam, RR District, Telangana.
+
+**Live Site:** [https://bharath-hostel.vercel.app](https://bharath-hostel.vercel.app)
+
+---
 
 ## 📁 Project Structure
 
 ```
-bharath-hostel-website/
-├── index.html          # Main HTML file
+bharath.hostel.github/
+├── index.html          # Main HTML file (single-page)
 ├── style.css           # All styles (responsive, mobile-first)
-├── script.js           # JavaScript for interactions
+├── script.js           # JavaScript for interactions & form
 ├── vercel.json         # Vercel deployment config
-├── images/             # All website images
-└── README.md           # This file
+├── images/             # All website images (.webp format)
+└── README.md
 ```
 
-## 🚀 How to Run Locally
+---
 
-### Option 1: Using Python (Simplest)
-1. Open terminal/command prompt
-2. Navigate to the website folder:
-   ```bash
-   cd G:/WorkSpace/breezeAi/hostel/bharath-hostel-website
-   ```
-3. Run Python server:
-   ```bash
-   python -m http.server 8000
-   ```
-   or (for Python 2):
-   ```bash
-   python -m SimpleHTTPServer 8000
-   ```
-4. Open your browser and visit: `http://localhost:8000`
+## 🚀 Run Locally
 
-### Option 2: Using Node.js
-1. Install http-server globally:
-   ```bash
-   npm install -g http-server
-   ```
-2. Navigate to the website folder and run:
-   ```bash
-   cd G:/WorkSpace/breezeAi/hostel/bharath-hostel-website
-   http-server
-   ```
-3. Open your browser and visit: `http://localhost:8080`
+### Option 1 — Python
+```bash
+cd bharath.hostel.github
+python -m http.server 8000
+# Open http://localhost:8000
+```
 
-### Option 3: Using VS Code Live Server
-1. Install "Live Server" extension in VS Code
-2. Right-click on `index.html`
-3. Select "Open with Live Server"
+### Option 2 — Node.js
+```bash
+npm install -g http-server
+cd bharath.hostel.github
+http-server -p 8080
+# Open http://localhost:8080
+```
 
-## 🌐 Deploying to Vercel
+### Option 3 — VS Code Live Server
+Install the **Live Server** extension, right-click `index.html`, and choose **Open with Live Server**.
 
-### Using Vercel CLI (Recommended)
-1. Install Vercel CLI:
-   ```bash
-   npm install -g vercel
-   ```
-2. Navigate to the website folder:
-   ```bash
-   cd G:/WorkSpace/breezeAi/hostel/bharath-hostel-website
-   ```
-3. Login to Vercel:
-   ```bash
-   vercel login
-   ```
-4. Deploy:
-   ```bash
-   vercel
-   ```
-5. Follow the prompts to complete deployment
+---
 
-### Using Vercel Dashboard
-1. Go to [vercel.com](https://vercel.com) and sign up/login
-2. Click "Add New" → "Project"
-3. Connect your Git repository or upload files
-4. Vercel will automatically detect the static site settings
+## 🌐 Deploy to Vercel
 
-## 🔗 Setting Up Google Sheets Integration
+### Via Vercel CLI
+```bash
+npm install -g vercel
+cd bharath.hostel.github
+vercel login
+vercel
+```
 
-The contact form sends data to Google Sheets via Google Apps Script. Here's how to set it up:
+### Via GitHub
+1. Push this repo to GitHub.
+2. Go to [vercel.com](https://vercel.com) → **Add New** → **Project**.
+3. Import your GitHub repo.
+4. Vercel auto-detects static hosting — click **Deploy**.
 
-### Step 1: Create Google Sheet
-1. Go to [sheets.google.com](https://sheets.google.com) and create a new sheet
-2. Name the first row with these headers (in order):
-   ```
-   Timestamp | First Name | Last Name | Mobile | Bed For | Message | User Agent | Page URL
-   ```
+---
 
-### Step 2: Create Apps Script
-1. In the Google Sheet, go to **Extensions** → **Apps Script**
-2. Delete any existing code and paste the content from `google-apps-script.gs` (see below)
-3. Save the script (Ctrl+S or ⌘+S)
+## 🔗 Google Sheets Integration (Contact Form)
 
-### Step 3: Deploy as Web App
-1. Click **Deploy** → **New deployment**
+The contact form submits to Google Sheets via Google Apps Script.
+
+### Step 1 — Create a Google Sheet
+Create a new sheet with headers:
+```
+Timestamp | First Name | Last Name | Mobile | Bed For | Message | User Agent | Page URL
+```
+
+### Step 2 — Create Apps Script
+1. In the sheet → **Extensions** → **Apps Script**
+2. Paste the code below
+3. Save (Ctrl+S)
+
+### Step 3 — Deploy as Web App
+1. **Deploy** → **New deployment**
 2. Click the gear icon → **Web app**
-3. Configure:
-   - Description: "Contact Form"
-   - Execute as: **Me**
-   - Who has access: **Anyone**
-4. Click **Deploy**
-5. Copy the **Web App URL** (starts with `https://script.google.com/...`)
+3. Set:
+   - **Execute as:** Me
+   - **Who has access:** Anyone
+4. Click **Deploy** and copy the **Web App URL**
 
-### Step 4: Connect to Website
-1. Open `script.js` in your website folder
-2. Find this line (around line 23):
-   ```javascript
-   const GOOGLE_SHEETS_WEBHOOK_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
-   ```
-3. Replace with your Web App URL:
-   ```javascript
-   const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/.../exec';
-   ```
-4. Save the file and re-deploy your website
-
-## 🌍 Google Translate
-
-The website includes Google Translate widget in the top-right corner. Supported languages include:
-- English, Hindi, Telugu, Tamil, Malayalam, Kannada, Gujarati, Bengali, Punjabi, Urdu, Odia, Marathi
-- French, Spanish, Arabic
-
-Users can select their preferred language and the entire page will be translated automatically.
-
-## 📱 Features
-
-### Responsive Design
-- Mobile-first approach
-- Optimized for all screen sizes
-- Smooth scrolling navigation
-- Mobile hamburger menu
-
-### Sections
-1. **Hero** - Eye-catching intro with call-to-action buttons
-2. **About** - Why choose Bharath Boys Hostel
-3. **Facilities** - Grid of all amenities
-4. **Gallery** - Image gallery with lightbox
-5. **Location** - Google Maps integration + nearby places
-6. **Contact** - Form with card-based contact info
-
-### Contact Form Fields
-- First Name (required)
-- Last Name (required)
-- Mobile Number (required)
-- Bed For - Male/Female (required)
-- Message (optional)
-
-### Security Features
-- Honeypot field to block spam bots
-- Time-on-page validation
-- Input sanitization
-
-## 📞 Contact Information (from website)
-
-- **Phone**: +91 91776 33071
-- **WhatsApp**: +91 99596 67629
-- **Email**: ibp.bharathhostel@gmail.com
-- **Address**: MBR Nagar, Near Bus Stop, Ibrahim Patnam, RR District
-
-## 🎨 Customization
-
-### Colors
-Edit the CSS variables in `style.css` (lines 13-35) to change:
-- Primary color (default: blue `#2563eb`)
-- Secondary color (default: dark slate `#0f172a`)
-- Accent color (default: amber `#f59e0b`)
-
-### Images
-Replace images in the `images/` folder:
-- Logo: `Bharath Hostel Logo_Final.png`
-- Gallery: `hostel01.jpeg` through `hostel07.jpeg`
-- Building: `Hostel Building.jpeg`, `Hostel Hall.jpeg`
-
-### Content
-Edit `index.html` to change:
-- Text content in any section
-- Contact information
-- Nearby places list
-- Facilities
-
-## 🐛 Troubleshooting
-
-### Form not submitting?
-1. Check browser console for errors (F12 → Console tab)
-2. Verify Google Sheets Web App URL is correctly set
-3. Ensure Google Apps Script is deployed with "Anyone" access
-
-### Images not loading?
-1. Check image files exist in `images/` folder
-2. Verify file names match exactly (case-sensitive)
-3. Check file permissions
-
-### Translate not working?
-1. Ensure you have internet connection
-2. Check if any browser extensions are blocking it
-3. Try clearing browser cache
-
-## 📄 Google Apps Script Code
-
-For the Google Sheets integration, create a file named `google-apps-script.gs` and paste this code:
-
+### Step 4 — Connect to Website
+In `script.js`, update:
 ```javascript
-// Google Apps Script for Bharath Boys Hostel Contact Form
-// Deploy this as a Web App with "Who has access: Anyone"
+const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/YOUR_ID/exec';
+```
+Then re-deploy.
 
+### Apps Script Code
+```javascript
 function doPost(e) {
   try {
-    // Parse the request body
     var data = JSON.parse(e.postData.contents);
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
 
-    // Get the active sheet
-    var sheet = SpreadsheetApp.getActiveSpread().getActiveSheet();
-
-    // Append the data as a new row
     sheet.appendRow([
       data.timestamp || new Date().toISOString(),
       data.firstName || '',
       data.lastName || '',
-      "'" + (data.mobile || ''), // Prefix with ' to treat as text
+      "'" + (data.mobile || ''),
       data.bedFor || '',
       data.message || '',
       data.userAgent || '',
       data.pageUrl || ''
     ]);
 
-    // Return success response
     return ContentService
       .createTextOutput(JSON.stringify({ result: 'success' }))
       .setMimeType(ContentService.MimeType.JSON);
 
   } catch (error) {
-    // Return error response
     return ContentService
-      .createTextOutput(JSON.stringify({
-        result: 'error',
-        message: error.toString()
-      }))
+      .createTextOutput(JSON.stringify({ result: 'error', message: error.toString() }))
       .setMimeType(ContentService.MimeType.JSON);
   }
 }
 ```
 
-## 📝 License
+---
 
-This website was built for Bharath Boys Hostel. All rights reserved.
+## 📱 Features
 
-## 🙏 Credits
+| Feature | Details |
+|---|---|
+| **Responsive Design** | Mobile-first, works on all screen sizes |
+| **Gallery Lightbox** | Click-to-enlarge image viewer with prev/next navigation |
+| **Multi-language** | Google Translate widget — English, Hindi, Tamil |
+| **Contact Form** | WhatsApp-formatted submissions + Google Sheets integration |
+| **Google Maps** | Embedded map with nearby places list |
+| **QR Codes** | WhatsApp, Google Maps, and Registration form QR codes |
+| **Security** | Honeypot spam protection, input sanitization, time-on-page validation |
 
-- Built with HTML, CSS, and vanilla JavaScript
-- Google Translate for multi-language support
-- Google Maps for location integration
-- Vercel for hosting
+### Sections
+1. **Hero** — Headline, CTAs, and key stats (11+ facilities, 24/7 security, etc.)
+2. **About** — Prime location, safe & secure, vibrant community
+3. **Facilities** — 12 amenity cards
+4. **Gallery** — 13 images with lightbox
+5. **QR Codes** — Quick contact via WhatsApp, Maps, and Registration
+6. **Location** — Google Maps embed + nearby places (universities, bus stop, ATM, etc.)
+7. **Contact** — Contact cards + form
 
 ---
 
-**Need help?** Contact the developer or check the code comments in each file for detailed explanations.
+## 🎨 Customization
+
+### Colors
+Edit CSS variables in `style.css` (around lines 13–35):
+```css
+--primary:    #2563eb;   /* Blue — buttons, links */
+--secondary:  #0f172a;   /* Dark slate — backgrounds */
+--accent:     #f59e0b;   /* Amber — highlights */
+```
+
+### Images
+All images are in `images/` as `.webp` files:
+
+| File | Usage |
+|---|---|
+| `Bharath-Hostel-Logo.png` | Header & footer logo |
+| `Hostel Building.webp`, `Hostel Hall.webp` | Hero / gallery |
+| `hostel01.webp` – `hostel07.webp` | Gallery |
+| `Lake_Drone1.webp` – `Lake_Drone5.webp` | Lake view gallery |
+| `WhatsApp-QR.webp`, `Google-Maps-QR.webp` | QR section |
+| `qr-code_google+Form+register.webp` | Registration QR |
+
+### Contact Info
+Edit `index.html` — search for the phone/WhatsApp/email values and update:
+- Phone: `+91 91776 33071`
+- WhatsApp: `+91 99596 67629`
+- Email: `ibp.bharathhostel@gmail.com`
+
+---
+
+## 📞 Contact
+
+- **Phone:** +91 91776 33071
+- **WhatsApp:** +91 99596 67629
+- **Email:** ibp.bharathhostel@gmail.com
+- **Address:** MBR Nagar, Near Bus Stop, Ibrahim Patnam, RR District, Telangana 501506
+
+---
+
+## 🐛 Troubleshooting
+
+**Form not submitting?**
+- Open browser DevTools (F12) → Console tab — check for errors
+- Verify the Google Apps Script URL is set in `script.js`
+- Ensure the script is deployed with **Anyone** access
+
+**Images not loading?**
+- Confirm all files exist in `images/` folder
+- File names are **case-sensitive** — match exactly (e.g. `.webp`, not `.jpeg`)
+- If renaming images, update references in `index.html`
+
+**Translate widget missing?**
+- Requires internet connection
+- Check that `google-translate` is not blocked by an extension
+
+---
+
+## 📝 License
+
+All rights reserved — Bharath Boys Hostel.
